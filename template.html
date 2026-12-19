@@ -1,0 +1,779 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phonics Review Lab · 外研社四上单词表</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--ink:#241c46;--ink2:#6f6890;--line:#ece6fb;--brand:#6d4aff;--gold:#f5a300;--green:#1fa971;--red:#ef4f6c;
+--r-l:22px;--r-m:16px;--shadow:0 6px 0 rgba(36,28,70,.07),0 14px 30px rgba(109,74,255,.13);--safe-b:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);
+min-height:100vh;padding-bottom:calc(84px + var(--safe-b));
+background:radial-gradient(1000px 560px at 6% -6%,#fdf0d0 0,rgba(253,240,208,0) 58%),radial-gradient(880px 520px at 100% 2%,#ffe3ee 0,rgba(255,227,238,0) 55%),radial-gradient(980px 680px at 50% 108%,#dcecff 0,rgba(220,236,255,0) 60%),#fffaef;
+-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{width:100%;max-width:1020px;margin:0 auto;padding:0 14px}
+.eng{font-family:"Segoe UI",Helvetica,Arial,sans-serif}
+#topbar{position:sticky;top:0;z-index:30;background:rgba(255,250,239,.93);backdrop-filter:blur(10px);border-bottom:1px solid rgba(109,74,255,.12);padding:8px 0 0}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .logo{width:42px;height:42px;flex:0 0 42px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(140deg,#6d4aff,#ff9a3c);box-shadow:0 5px 14px rgba(109,74,255,.32)}
+.brand h1{margin:0;font-size:clamp(15px,4.2vw,20px);line-height:1.2}
+.brand p{margin:2px 0 0;font-size:11px;color:var(--ink2);line-height:1.3}
+.live{margin-left:auto;font-size:10.5px;font-weight:800;color:#fff;background:var(--green);padding:4px 8px;border-radius:99px;white-space:nowrap}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.stat{flex:1 1 86px;min-width:0;background:#fff;border-radius:var(--r-m);padding:6px 9px;display:flex;align-items:center;gap:7px;box-shadow:0 3px 0 rgba(36,28,70,.06)}
+.stat .ic{font-size:18px}.stat .num{font-weight:900;font-size:16px;line-height:1.1;font-variant-numeric:tabular-nums}.stat .lb{font-size:10px;color:var(--ink2)}
+.pbar{height:9px;background:#eee8fb;border-radius:99px;overflow:hidden;margin:9px 0 5px}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6d4aff,#ff9a3c);border-radius:99px;transition:width .45s}
+.pmeta{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink2);margin-bottom:9px}
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:6px;padding:8px 10px calc(8px + var(--safe-b));background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+#tabbar button{flex:1 1 0;min-width:0;min-height:54px;border-radius:var(--r-m);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:800;color:var(--ink2);transition:.18s}
+#tabbar button .ti{font-size:20px;line-height:1}
+#tabbar button.on{color:#fff;background:linear-gradient(140deg,#6d4aff,#8f6bff);box-shadow:0 6px 16px rgba(109,74,255,.32);transform:translateY(-2px)}
+.view{display:none;padding-top:12px}.view.on{display:block;animation:fadeUp .3s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.note{font-size:12.5px;line-height:1.6;color:var(--ink2);background:#fff;border-radius:var(--r-m);padding:10px 12px;box-shadow:0 3px 0 rgba(36,28,70,.05);margin-bottom:12px}
+.note b{color:var(--brand)}
+.switch.slow{cursor:pointer;margin-top:10px}
+.puzzle{background:linear-gradient(140deg,#fff,#faf7ff);border:1.6px dashed var(--fc);border-radius:var(--r-l);padding:14px;margin-top:12px;box-shadow:var(--shadow)}
+.puzzle .pz-t{font-size:14px;font-weight:900}
+.puzzle .pz-s{font-size:11.5px;color:var(--ink2);margin:3px 0 10px;line-height:1.5}
+.pz-head{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:9px 11px;margin-bottom:11px}
+.pz-emoji{font-size:30px;flex:0 0 auto;line-height:1}
+.pz-hint{flex:1;min-width:0;font-size:13px;font-weight:700;line-height:1.4;font-family:"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+.pz-say{flex:0 0 auto;min-height:38px;padding:0 12px;border-radius:99px;background:#fff1d6;color:#95610a;font-size:12.5px;font-weight:800}
+.pz-slots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
+.pz-slot{min-width:38px;min-height:38px;padding:5px 9px;border-radius:10px;background:#f1ecfc;color:var(--ink2);font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-weight:900;font-size:16px;display:grid;place-items:center;border:2px dashed #d8cdf5}
+.pz-slot.filled{background:var(--fc);color:#fff;border:2px solid var(--fc)}
+.pz-tiles{display:flex;flex-wrap:wrap;gap:8px}
+.pz-tile{min-height:44px;padding:0 13px;border-radius:12px;background:#fff;border:2px solid var(--fc);color:var(--ink);font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-weight:900;font-size:16px;box-shadow:0 3px 0 rgba(36,28,70,.1)}
+.pz-tile.used{opacity:.28}
+.pz-tile.shake{animation:pzshake .3s}
+@keyframes pzshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#lvTag{font-weight:900;color:var(--brand)}
+.sh{display:flex;align-items:baseline;gap:8px;margin:16px 2px 10px;flex-wrap:wrap}
+.sh h2{margin:0;font-size:clamp(15px,4vw,19px)}.sh span{font-size:11.5px;color:var(--ink2)}
+.btn{min-height:46px;padding:0 17px;border-radius:99px;font-weight:800;font-size:14px;box-shadow:0 4px 0 rgba(36,28,70,.12);transition:.14s}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(36,28,70,.12)}
+.btn.p{background:linear-gradient(135deg,#6d4aff,#8f6bff);color:#fff}
+.btn.gd{background:linear-gradient(135deg,#ff9a3c,#f5a300);color:#fff}
+.btn.o{background:#fff;color:var(--ink2)}
+#familyGrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.fam{position:relative;text-align:left;background:#fff;border-radius:var(--r-l);padding:13px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;gap:6px;min-height:134px;transition:transform .16s}
+.fam:active{transform:scale(.975)}
+.fam::after{content:"";position:absolute;right:-28px;top:-28px;width:88px;height:88px;border-radius:50%;opacity:.15;background:var(--fc)}
+.fam .fi{font-size:24px;line-height:1}.fam .fn{font-size:14.5px;font-weight:900}
+.fam .fs{align-self:flex-start;font-size:11.5px;font-weight:900;color:#fff;background:var(--fc);padding:2px 9px;border-radius:99px}
+.fam .fr{font-size:11px;color:var(--ink2);line-height:1.45;flex:1}
+.fam .fb{display:flex;align-items:center;gap:7px}
+.fam .fb .bar{flex:1;min-width:0;height:6px;background:#f1ecfc;border-radius:99px;overflow:hidden}
+.fam .fb .bar i{display:block;height:100%;width:0;background:var(--fc);border-radius:99px;transition:width .4s}
+.fam .fb em{font-size:10.5px;font-style:normal;font-weight:800;color:var(--ink2);white-space:nowrap}
+.fam.done{outline:3px solid rgba(31,169,113,.45)}
+.fam .medal{position:absolute;right:9px;top:9px;font-size:17px}
+.rulecard{background:linear-gradient(140deg,#fff,#faf7ff);border:1.6px dashed var(--fc);border-radius:var(--r-l);padding:14px;margin-top:12px;box-shadow:var(--shadow)}
+.rulecard .t{font-size:11px;font-weight:900;color:var(--ink2);letter-spacing:1px}
+.rulecard .m{font-size:clamp(24px,7vw,34px);font-weight:900;color:var(--fc);margin:3px 0 6px}
+.rulecard .r{font-size:13px;line-height:1.6}.rulecard .x{font-size:12px;line-height:1.6;color:var(--ink2);border-top:1px solid var(--line);margin-top:7px;padding-top:7px}
+.famWords{display:grid;gap:11px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));margin-top:12px}
+.wcard{background:#fff;border-radius:var(--r-m);padding:12px;box-shadow:0 4px 0 rgba(36,28,70,.06);display:flex;flex-direction:column;gap:7px;transition:.16s}
+.wcard.mastered{background:linear-gradient(140deg,#f0fbf6,#fff);box-shadow:0 4px 0 rgba(31,169,113,.18)}
+.wtop{display:flex;align-items:flex-start;gap:9px}
+.wemoji{font-size:26px;line-height:1;flex:0 0 auto}
+.wleft{min-width:0;flex:1}
+.wchunk{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:clamp(21px,5.6vw,26px);font-weight:900;display:flex;flex-wrap:wrap;align-items:baseline;line-height:1.25;letter-spacing:.4px}
+.wchunk span.hi{color:#fff;background:var(--fc);border-radius:8px;padding:1px 6px;box-shadow:0 2px 0 rgba(36,28,70,.13)}
+.wchunk span.sep{opacity:.3;font-weight:400;padding:0 1px}
+.ipa{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:13px;color:var(--ink2)}
+.gloss{font-size:13.5px;line-height:1.5;font-weight:700;font-family:"Segoe UI",Helvetica,Arial,sans-serif}
+.ex{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:13px;line-height:1.55;color:#3f3766;font-style:italic}
+.ex b{color:var(--fc);font-style:normal}
+.wact{display:flex;gap:8px;align-items:center;margin-top:1px}
+.b-say,.b-ok{min-height:40px;padding:0 12px;border-radius:99px;font-size:12.5px;font-weight:800;box-shadow:0 3px 0 rgba(36,28,70,.09)}
+.b-say{background:#fff1d6;color:#95610a}.b-ok{background:#e8f8f0;color:#1a8158;margin-left:auto}
+.wcard.mastered .b-ok{background:var(--green);color:#fff}
+#classBox{margin-top:12px;background:linear-gradient(160deg,#2b2158,#452f7d 55%,#6d4aff);border-radius:var(--r-l);padding:20px 16px;color:#fff;text-align:center;box-shadow:0 12px 34px rgba(43,33,88,.34)}
+#classBox .cidx{font-size:11.5px;opacity:.75;letter-spacing:1px}
+#classBox .cfam{display:inline-block;margin:8px 0 2px;font-size:12px;font-weight:800;background:rgba(255,255,255,.16);padding:3px 11px;border-radius:99px}
+#classChunk{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:clamp(38px,12.5vw,80px);font-weight:900;line-height:1.14;margin:10px 0 2px;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:1px}
+#classChunk span.hi{color:#ffe08a;text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:8px}
+#classChunk span.sep{opacity:.35;font-weight:400}
+#classIpa{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:clamp(15px,4vw,20px);opacity:.85}
+#classGloss{font-size:clamp(16px,4.6vw,22px);font-weight:800;margin-top:14px;line-height:1.45;font-family:"Segoe UI",Helvetica,Arial,sans-serif}
+#classEx{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:clamp(14px,4vw,18px);opacity:.93;margin-top:8px;line-height:1.5;font-style:italic}
+#classEx b{color:#ffe08a;font-style:normal}
+.classRow{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.classRow .btn{background:rgba(255,255,255,.17);color:#fff;box-shadow:none;flex:1 1 120px}
+.classRow .btn.play{background:#ffe08a;color:#3b2b10}
+#classBar{display:flex;justify-content:space-between;font-size:11px;opacity:.82;margin-top:10px;gap:8px;flex-wrap:wrap}
+.switch{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--ink2);background:#fff;border-radius:99px;padding:6px 12px;box-shadow:0 3px 0 rgba(36,28,70,.06)}
+.switch i{width:38px;height:22px;border-radius:99px;background:#ddd6f2;position:relative;transition:.2s;flex:0 0 38px}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.switch.on i{background:var(--green)}.switch.on i::after{left:19px}
+#modeGrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,158px),1fr))}
+.qmode{background:#fff;border-radius:var(--r-m);padding:12px;text-align:left;box-shadow:0 4px 0 rgba(36,28,70,.06);transition:.16s}
+.qmode:active{transform:scale(.97)}
+.qmode .i{font-size:22px}.qmode .n{font-weight:900;font-size:13.5px;margin-top:4px}
+.qmode .d{font-size:11px;color:var(--ink2);margin-top:2px;line-height:1.4}
+#quizBox{background:#fff;border-radius:var(--r-l);padding:16px;box-shadow:var(--shadow);margin-top:12px}
+.qtop{display:flex;align-items:center;gap:9px;font-size:11.5px;color:var(--ink2);font-weight:800;flex-wrap:wrap}
+.qtop .combo{margin-left:auto;color:#fff;background:linear-gradient(135deg,#ff9a3c,#ef4f6c);padding:3px 11px;border-radius:99px;font-size:12px}
+.qask{font-size:clamp(19px,5.4vw,25px);font-weight:900;line-height:1.35;margin:12px 0 3px;word-break:break-word}
+.qsub{font-size:12.5px;color:var(--ink2);margin-bottom:13px}
+.qopts{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
+.dictbox{display:flex;gap:8px;margin:4px 0 8px;flex-wrap:wrap}
+.dictin{flex:1 1 200px;min-width:0;font-size:18px;padding:12px 14px;border:2px solid var(--line);border-radius:var(--r-m);outline:none;background:#fff;font-family:"Segoe UI",Helvetica,Arial,sans-serif}
+.dictin:focus{border-color:var(--brand)}
+.dictin:disabled{background:#f6f3ff;color:var(--ink2)}
+.dicthint{margin:2px 0 8px;font-size:14px;color:var(--ink2)}
+.opt{min-height:58px;border-radius:var(--r-m);background:#faf8ff;border:2px solid var(--line);font-weight:800;font-size:15.5px;padding:8px 11px;display:flex;align-items:center;gap:8px;text-align:left;font-family:"Segoe UI",Helvetica,Arial,sans-serif;transition:.14s}
+.opt>span:not(.idx){flex:1;min-width:0;word-break:break-word;line-height:1.3}
+.opt .idx{width:24px;height:24px;flex:0 0 24px;border-radius:8px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--ink2)}
+.opt:active{transform:scale(.98)}.opt.right{background:#e9fbf1;border-color:var(--green);color:#12764a}
+.opt.wrong{background:#fff0f3;border-color:var(--red);color:#b83a55}.opt.dim{opacity:.45}
+.qmark{font-size:13px;font-weight:700;margin-top:12px;line-height:1.55}
+.qmark.good{color:#12764a}.qmark.bad{color:#b83a55}
+.qfoot{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+#chestRow{display:grid;gap:11px;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr))}
+.chest{background:linear-gradient(140deg,#fff6df,#ffe4b8);border-radius:var(--r-l);padding:14px;text-align:center;box-shadow:0 5px 0 rgba(149,97,10,.14)}
+.chest .ci{font-size:33px;display:block}.chest .cl{font-size:11.5px;font-weight:900;color:#95610a;margin-top:4px}
+.chest.locked{background:#f2eefc;box-shadow:0 5px 0 rgba(36,28,70,.06)}.chest.locked .cl{color:var(--ink2)}
+#badgeGrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,168px),1fr))}
+.badge{background:#fff;border-radius:var(--r-m);padding:11px;box-shadow:0 4px 0 rgba(36,28,70,.06);display:flex;gap:9px;align-items:center}
+.badge .bi{font-size:26px;flex:0 0 32px;text-align:center;filter:grayscale(1);opacity:.4}
+.badge .bn{font-size:13px;font-weight:900}.badge .bd{font-size:10.5px;color:var(--ink2);line-height:1.4;margin-top:2px}
+.badge.got{background:linear-gradient(140deg,#fff,#fff9ea)}.badge.got .bi{filter:none;opacity:1}
+.cert{background:linear-gradient(150deg,#fffdf4,#fff2d9);border:3px double var(--gold);border-radius:var(--r-l);padding:20px 16px;text-align:center;box-shadow:var(--shadow)}
+.cert .crown{font-size:40px}.cert h3{margin:6px 0 2px;font-size:19px;letter-spacing:1.2px}
+.cert .cname{font-size:26px;font-weight:900;color:var(--brand);margin:10px 0 4px;word-break:break-all}
+.cert .ctxt{font-size:12.5px;color:#6a5a2f;line-height:1.7}
+.cert .cst{display:flex;justify-content:center;flex-wrap:wrap;gap:11px;margin:12px 0 2px;font-size:11.5px;font-weight:900}
+.cert .cd{font-size:11px;color:var(--ink2);margin-top:10px}
+.rowbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+#toast{position:fixed;left:50%;bottom:calc(100px + var(--safe-b));transform:translateX(-50%) translateY(18px);z-index:70;background:rgba(36,28,70,.94);color:#fff;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:99px;opacity:0;transition:.25s;pointer-events:none;max-width:88vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.fly{position:fixed;z-index:75;font-weight:900;font-size:19px;color:var(--gold);pointer-events:none;text-shadow:0 2px 6px rgba(0,0,0,.2);animation:flyUp 1s ease-out forwards}
+@keyframes flyUp{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:1;transform:translateY(-12px) scale(1.15)}100%{transform:translateY(-62px) scale(1);opacity:0}}
+#modal{position:fixed;inset:0;z-index:80;background:rgba(36,28,70,.5);display:none;align-items:center;justify-content:center;padding:20px}
+#modal.on{display:flex}
+.mbox{background:#fff;border-radius:var(--r-l);padding:22px 18px;max-width:380px;width:100%;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.mbox .mi{font-size:54px;line-height:1}.mbox h4{margin:10px 0 6px;font-size:18px}
+.mbox p{margin:0;font-size:13px;color:var(--ink2);line-height:1.65}
+.mbox input{width:100%;min-height:46px;margin-top:14px;padding:0 14px;border-radius:var(--r-m);border:2px solid var(--line);font-size:16px;text-align:center;font-family:inherit;background:#faf8ff}
+</style>
+</head>
+<body>
+<header id="topbar"><div class="wrap">
+  <div class="brand">
+    <div class="logo">🪄</div>
+    <div style="min-width:0"><h1>Phonics Review Lab</h1><p>__TITLE_NAME__ · __N__ 词 / __F__ 家族</p></div>
+    <span class="live">🔊 真人发音 164</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="ic">⭐</span><span><div class="num" id="sStar">0</div><div class="lb">星星</div></span></div>
+    <div class="stat"><span class="ic">📚</span><span><div class="num" id="sWord">0</div><div class="lb">已掌握 / 164</div></span></div>
+    <div class="stat"><span class="ic">🔮</span><span><div class="num" id="sFam">0</div><div class="lb">通关家族</div></span></div>
+    <div class="stat"><span class="ic">🎯</span><span><div class="num" id="sHit">0</div><div class="lb">练习答对</div></span></div>
+  </div>
+  <div class="pbar"><i id="pfill"></i></div>
+  <div class="pmeta"><span id="ptx">掌握进度 0%</span><span id="lvTag">🌱 单词幼苗</span><span id="sChest">🎁 待开宝箱 0</span></div>
+</div></header>
+<main class="wrap">
+  <section class="view on" id="view-family">
+    <div class="note">🔑 <b>给孩子看的：</b>没有中文翻译，用 <b>图片符号 + English gloss + example sentence</b> 猜意思；<b>紫色高亮</b>是这一组的拼读规律。点 🔊 听发音。每张单词卡标了<b>音节切分</b>，拍手一块一块读。读准一个就点「我会读了」。<button class="switch slow" id="btnSlow">🐢 慢速跟读 <i></i></button></div>
+    <div class="sh"><h2>🏰 __F__ 个拼读家族</h2><span>__N__ 个词按发音规律分组 · 不含人名</span></div>
+    <div id="familyGrid"></div>
+  </section>
+  <section class="view" id="view-detail">
+    <button class="btn o" id="btnBack">← 家族列表</button><div id="detailBody"></div>
+  </section>
+  <section class="view" id="view-quiz">
+    <div class="note">✏️ <b>出题也全英文</b>：听音选词、听写单词、例句填空、英文释义选词、送回拼读家族、补字母组合。答对 +2⭐，3 连击 +3，5 连击 +5；答错不扣星，直接给出规律提示。</div>
+    <div class="sh"><h2>选择关卡</h2><span id="poolInfo"></span></div>
+    <div id="modeGrid"></div>
+    <div id="quizBox" hidden></div>
+  </section>
+  <section class="view" id="view-reward">
+    <div class="note">🏆 <b>奖励墙：</b>每 25⭐ 掉一个宝箱；集齐家族、达成连击解锁徽章；掌握 60 词或通关 5 个家族，可生成英文 Certificate。</div>
+    <div class="sh"><h2>🎁 宝箱</h2><span id="chestNote"></span></div>
+    <div id="chestRow"></div>
+    <div class="sh"><h2>🎖️ 成就徽章</h2><span id="badgeNote"></span></div>
+    <div id="badgeGrid"></div>
+    <div class="sh"><h2>📜 Certificate</h2></div>
+    <div id="certArea"></div>
+    <div class="sh"><h2>⚙️ 记录</h2></div>
+    <div class="rowbtns"><button class="btn o" id="btnReset">重置全部进度</button></div>
+  </section>
+</main>
+<nav id="tabbar">
+  <button data-tab="family" class="on"><span class="ti">🏰</span>拼读家族</button>
+  <button data-tab="quiz"><span class="ti">✏️</span>闯关</button>
+  <button data-tab="reward"><span class="ti">🏆</span>奖励</button>
+</nav>
+<canvas id="fx"></canvas>
+<div id="toast"></div>
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+<script>
+/* ============================================================
+   DATA — 外研社四上单词表（164词 / 16家族）
+   ============================================================ */
+const FAMILIES=/*__FAMILIES__*/[];
+
+/* 真人发音数据存放处。如果你有原声 base64，可以粘贴替换这里的 {} */
+const AUDIO=/*__AUDIO__*/{};
+
+/* ============================================================
+   基础工具
+   ============================================================ */
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const KEY='phonics_lab_v5';
+const DEF={stars:0,mastered:[],famDone:[],hits:0,bestCombo:0,chests:0};
+let S=(()=>{try{return Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return {...DEF}}})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1700)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function pick(arr,exclude,n){return shuffle(arr.filter(x=>x.w!==exclude.w)).slice(0,n)}
+const ALL=[];FAMILIES.forEach(f=>f.words.forEach(w=>ALL.push({...w,fam:f.id,famName:f.name,color:f.color})));
+
+/* ============================================================
+   发音优化 (优先挑选系统最好的英文语音)
+   ============================================================ */
+let slowMode=false;
+let sysVoices=[];
+function loadVoices(){
+  if(window.speechSynthesis) sysVoices = speechSynthesis.getVoices();
+}
+if(window.speechSynthesis) {
+  speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices();
+}
+
+const audioCache={};
+let curAudio=null;
+function speak(text){
+  const src=AUDIO[text];
+  if(src){
+    try{
+      if(window.speechSynthesis) speechSynthesis.cancel();
+      if(curAudio){curAudio.pause();curAudio.currentTime=0;}
+      let a=audioCache[text];
+      if(!a){a=new Audio(src);a.preload='auto';audioCache[text]=a;}
+      curAudio=a;
+      a.currentTime=0;
+      a.playbackRate=slowMode?0.72:1;
+      const p=a.play();
+      if(p&&p.catch)p.catch(()=>tts(text));
+      return;
+    }catch(e){}
+  }
+  tts(text);
+}
+/* 预热：首次进入时把音频解码好，点 🔊 立刻出声，没有延迟 */
+let warmIdx=0;
+function warmUp(){
+  if(warmIdx>=ALL.length)return;
+  const w=ALL[warmIdx++];
+  const src=AUDIO[w.w];
+  if(src&&!audioCache[w.w]){
+    const a=new Audio(src);a.preload='auto';audioCache[w.w]=a;
+  }
+  setTimeout(warmUp,60);
+}
+
+function tts(text){
+  if(!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US';
+  u.rate=slowMode?0.65:0.9; 
+  
+  // 尝试寻找高质量的语音包
+  if(sysVoices.length === 0) loadVoices();
+  const bestVoice = sysVoices.find(v => v.lang.includes('en') && (v.name.includes('Natural') || v.name.includes('Samantha') || v.name.includes('Google'))) 
+                 || sysVoices.find(v => v.lang === 'en-US');
+  if(bestVoice) u.voice = bestVoice;
+  
+  speechSynthesis.speak(u);
+}
+$('#btnSlow').onclick=function(){slowMode=!slowMode;this.classList.toggle('on',slowMode);toast(slowMode?'🐢 慢速跟读已开':'正常速度')};
+
+/* ============================================================
+   统计
+   ============================================================ */
+function lvOf(n){if(n>=120)return'👑 单词大师';if(n>=80)return'🏅 拼读高手';if(n>=40)return'🌿 单词小树';return'🌱 单词幼苗'}
+function renderStats(){
+  $('#sStar').textContent=S.stars;
+  $('#sWord').textContent=S.mastered.length;
+  $('#sFam').textContent=S.famDone.length;
+  $('#sHit').textContent=S.hits;
+  const pct=Math.round(S.mastered.length/ALL.length*100);
+  $('#pfill').style.width=pct+'%';
+  $('#ptx').textContent='掌握进度 '+pct+'%';
+  $('#lvTag').textContent=lvOf(S.stars);
+  const ready=Math.floor(S.stars/25)-S.chests;
+  $('#sChest').textContent='🎁 待开宝箱 '+Math.max(0,ready);
+}
+function addStar(n){
+  S.stars+=n;save();
+  renderStats();
+  const el=document.createElement('div');
+  el.className='fly';el.textContent='+'+n+'⭐';
+  el.style.left=(window.innerWidth/2-20)+'px';
+  el.style.top=(window.innerHeight/2)+'px';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1000);
+}
+
+/* ============================================================
+   视图切换
+   ============================================================ */
+function showView(v){
+  $$('.view').forEach(x=>x.classList.toggle('on',x.id==='view-'+v));
+  $$('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab===v));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$$('#tabbar button').forEach(b=>b.onclick=()=>{
+  showView(b.dataset.tab);
+  if(b.dataset.tab==='reward')renderReward();
+});
+
+/* ============================================================
+   家族列表
+   ============================================================ */
+function renderFamily(){
+  $('#familyGrid').innerHTML=FAMILIES.map(f=>{
+    const total=f.words.length;
+    const done=f.words.filter(w=>S.mastered.includes(w.w)).length;
+    const pct=Math.round(done/total*100);
+    const isDone=S.famDone.includes(f.id);
+    return `<button class="fam ${isDone?'done':''}" style="--fc:${f.color}" data-fam="${f.id}">
+      <div class="fi">${f.icon}</div>
+      <div class="fn">${f.name}</div>
+      <div class="fs">${f.key}</div>
+      <div class="fr">${f.sound}</div>
+      <div class="fb"><div class="bar"><i style="width:${pct}%"></i></div><em>${done}/${total}</em></div>
+      ${isDone?'<span class="medal">🏅</span>':''}
+    </button>`;
+  }).join('');
+  $$('#familyGrid .fam').forEach(b=>b.onclick=()=>openFamily(b.dataset.fam));
+}
+
+/* ============================================================
+   详情页
+   ============================================================ */
+let curFam=null;
+function openFamily(id){
+  curFam=FAMILIES.find(f=>f.id===id);
+  renderDetail();
+  showView('detail');
+}
+$('#btnBack').onclick=()=>{showView('family');renderFamily()};
+
+function renderDetail(){
+  const f=curFam;
+  // 这里把单词卡放到了拼读闯关上面
+  $('#detailBody').innerHTML=`
+    <div class="rulecard" style="--fc:${f.color}">
+      <div class="t">PRONUNCIATION RULE</div>
+      <div class="m">${f.key}</div>
+      <div class="r">${f.rule}</div>
+      <div class="x">${f.extra}</div>
+    </div>
+    <div class="sh"><h2>📖 单词卡</h2><span>${f.words.length} 个词</span></div>
+    <div class="famWords" id="famWords"></div>
+    <div class="sh"><h2>🎯 拼读闯关</h2><span>答对一次就移出本轮 · 答错排到队尾</span></div>
+    <div class="puzzle" id="puzzleBox" style="--fc:${f.color}"></div>
+  `;
+  renderWords();
+  pzStartRound();
+}
+
+function chunkHTML(p){
+  return p.split('|').map(s=>{
+    const hi=s.startsWith('*');const t=hi?s.slice(1):s;
+    return hi?`<span class="hi">${t}</span>`:`<span>${t}</span>`;
+  }).join('<span class="sep">·</span>');
+}
+function exHTML(w){
+  try{
+    const re=new RegExp('('+w.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i');
+    return w.ex.replace(re,'<b>$1</b>');
+  }catch(e){return w.ex}
+}
+
+function renderWords(){
+  const f=curFam;
+  $('#famWords').innerHTML=f.words.map(w=>{
+    const m=S.mastered.includes(w.w);
+    return `<div class="wcard ${m?'mastered':''}" style="--fc:${f.color}">
+      <div class="wtop">
+        <div class="wemoji">${w.e}</div>
+        <div class="wleft">
+          <div class="wchunk">${chunkHTML(w.p)}</div>
+          <div class="ipa">${w.ipa}</div>
+          <div class="gloss">${w.g}</div>
+        </div>
+      </div>
+      <div class="ex">${exHTML(w)}</div>
+      <div class="wact">
+        <button class="b-say">🔊 听发音</button>
+        <button class="b-ok">${m?'✅ 已掌握':'我会读了'}</button>
+      </div>
+    </div>`;
+  }).join('');
+  const cards=$$('#famWords .wcard');
+  cards.forEach((c,i)=>{
+    c.querySelector('.b-say').onclick=()=>speak(f.words[i].w);
+    c.querySelector('.b-ok').onclick=()=>markWord(f.words[i].w);
+  });
+}
+
+function markWord(w){
+  if(!S.mastered.includes(w)){
+    S.mastered.push(w);addStar(1);toast('⭐ +1 已掌握');
+  }
+  save();renderStats();renderWords();
+  if(curFam&&!S.famDone.includes(curFam.id)&&curFam.words.every(x=>S.mastered.includes(x.w))){
+    S.famDone.push(curFam.id);save();renderStats();toast('🏅 家族通关！');
+  }
+}
+
+/* ============================================================
+   拼读闯关（无放回队列）
+   ============================================================ */
+let pzQueue=[], pzCur=null, pzSlots=[], pzTiles=[], pzLocked=false;
+
+function pzStartRound(){
+  pzQueue=shuffle(curFam.words.slice());
+  pzLocked=false;
+  pzNext();
+}
+
+function pzNext(){
+  if(!pzQueue.length){
+    $('#puzzleBox').innerHTML=`
+      <div class="pz-t">🎉 本轮全部答对！</div>
+      <div class="pz-s">这个家族的拼读你已经拿下了</div>
+      <button class="btn p" id="pzAgain" style="margin-top:10px">再来一轮</button>`;
+    $('#pzAgain').onclick=pzStartRound;
+    if(!S.famDone.includes(curFam.id)&&curFam.words.every(x=>S.mastered.includes(x.w))){
+      S.famDone.push(curFam.id);save();renderStats();
+    }
+    return;
+  }
+  pzCur=pzQueue[0];
+  pzLocked=false;
+  renderPuzzle();
+}
+
+function renderPuzzle(){
+  const w=pzCur;
+  const parts=w.p.split('|');
+  pzSlots=parts.map(p=>({ans:p.replace(/^\*/,''),v:null}));
+  pzTiles=shuffle(parts.map(p=>({v:p.replace(/^\*/,''),used:false})));
+  drawPuzzle();
+}
+
+function drawPuzzle(){
+  const w=pzCur;
+  $('#puzzleBox').innerHTML=`
+    <div class="pz-t">拼一拼这个词</div>
+    <div class="pz-s">按顺序把字母块点进格子 · 点格子可以退回</div>
+    <div class="pz-head">
+      <span class="pz-emoji">${w.e}</span>
+      <span class="pz-hint">${w.g}</span>
+      <button class="pz-say" id="pzSay">🔊</button>
+    </div>
+    <div class="pz-slots" id="pzSlots"></div>
+    <div class="pz-tiles" id="pzTiles"></div>`;
+  $('#pzSay').onclick=()=>speak(w.w);
+  drawSlotsAndTiles();
+}
+
+function drawSlotsAndTiles(){
+  const sc=$('#pzSlots'), tc=$('#pzTiles');
+  sc.innerHTML=pzSlots.map((s,i)=>
+    `<button class="pz-slot ${s.v?'filled':''}" data-slot="${i}">${s.v??'?'}</button>`).join('');
+  tc.innerHTML=pzTiles.map((t,i)=>
+    `<button class="pz-tile ${t.used?'used':''}" data-tile="${i}" ${t.used?'disabled':''}>${t.v}</button>`).join('');
+  sc.querySelectorAll('.pz-slot').forEach(b=>b.onclick=()=>undoSlot(+b.dataset.slot));
+  tc.querySelectorAll('.pz-tile').forEach(b=>b.onclick=()=>fillTile(+b.dataset.tile));
+}
+
+function fillTile(ti){
+  if(pzLocked)return;
+  const t=pzTiles[ti]; if(t.used)return;
+  const si=pzSlots.findIndex(s=>s.v===null);
+  if(si<0)return;
+  pzSlots[si].v=t.v;t.used=true;
+  drawSlotsAndTiles();
+  if(pzSlots.every(s=>s.v!==null))checkPuzzle();
+}
+
+function undoSlot(si){
+  if(pzLocked)return;
+  const s=pzSlots[si]; if(!s.v)return;
+  const ti=pzTiles.findIndex(t=>t.used&&t.v===s.v);
+  if(ti>=0)pzTiles[ti].used=false;
+  s.v=null;
+  drawSlotsAndTiles();
+}
+
+function checkPuzzle(){
+  const ok=pzSlots.every(s=>s.v===s.ans);
+  if(ok){
+    pzLocked=true;
+    pzQueue.shift(); // 答对移出队列
+    addStar(1);
+    if(!S.mastered.includes(pzCur.w))S.mastered.push(pzCur.w);
+    save();renderStats();
+    toast('✅ 答对！');
+    setTimeout(pzNext,650);
+  }else{
+    if(pzQueue.length>1)pzQueue.push(pzQueue.shift()); // 答错排到队尾
+    const hint=pzCur.p.replace(/\|/g,' · ').replace(/\*/g,'');
+    toast('再试一次～ 拆分提示：'+hint);
+    const tiles=$$('#pzTiles .pz-tile');
+    tiles.forEach(t=>t.classList.add('shake'));
+    setTimeout(()=>{
+      renderPuzzle();
+    },700);
+  }
+}
+
+/* ============================================================
+   闯关
+   ============================================================ */
+const QMODES=[
+ {id:'listen',i:'🎧',n:'听音选词',d:'听发音，选单词'},
+ {id:'spell',i:'⌨️',n:'听写单词',d:'听发音，拼出来'},
+ {id:'gap',i:'📝',n:'例句填空',d:'选词填进句子'},
+ {id:'meaning',i:'📖',n:'释义选词',d:'读英文解释选单词'},
+ {id:'family',i:'🏰',n:'送回家族',d:'这词属于哪个家族'},
+ {id:'chunk',i:'🧩',n:'补字母组合',d:'补全拼读规律'}
+];
+let quizMode=null,qCur=null,qLocked=false,combo=0;
+
+$('#poolInfo').textContent='词库 '+ALL.length+' 词';
+$('#modeGrid').innerHTML=QMODES.map(m=>
+  `<button class="qmode" data-mode="${m.id}"><div class="i">${m.i}</div><div class="n">${m.n}</div><div class="d">${m.d}</div></button>`).join('');
+$$('#modeGrid .qmode').forEach(b=>b.onclick=()=>{
+  quizMode=b.dataset.mode;
+  $('#quizBox').hidden=false;
+  nextQ();
+});
+
+function nextQ(){
+  qLocked=false;
+  const w=ALL[Math.random()*ALL.length|0];
+  const q={word:w};
+  if(quizMode==='listen'){
+    q.ask='🎧 听一听，选出你听到的单词';
+    q.sub='点喇叭可以再听一次';
+    q.play=true;q.ans=w.w;
+    q.opts=shuffle([w,...pick(ALL,w,3)].map(x=>x.w));
+  }else if(quizMode==='spell'){
+    q.ask='⌨️ 听发音，把单词拼出来';
+    q.sub='大小写都行，按回车提交';
+    q.play=true;q.input=true;q.ans=w.w;
+  }else if(quizMode==='gap'){
+    const re=new RegExp('('+w.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i');
+    if(!re.test(w.ex))return nextQ();
+    q.ask='📝 选出合适的词填空';
+    q.sub=w.ex.replace(re,'<b style="color:#6d4aff">______</b>');
+    q.ans=w.w;
+    q.opts=shuffle([w,...pick(ALL,w,3)].map(x=>x.w));
+  }else if(quizMode==='meaning'){
+    q.ask='📖 读英文解释，选出对应的单词';
+    q.sub='“'+w.g+'”';
+    q.ans=w.w;
+    q.opts=shuffle([w,...pick(ALL,w,3)].map(x=>x.w));
+  }else if(quizMode==='family'){
+    q.ask='🏰 这个词属于哪个拼读家族？';
+    q.sub='<b style="font-size:1.5em;color:#6d4aff">'+w.w+'</b>';
+    const me=FAMILIES.find(f=>f.id===w.fam);
+    const others=shuffle(FAMILIES.filter(f=>f.id!==w.fam)).slice(0,3);
+    q.ans=me.name;
+    q.opts=shuffle([me,...others].map(f=>f.name));
+  }else if(quizMode==='chunk'){
+    const parts=w.p.split('|');
+    if(!parts.some(p=>p.startsWith('*')))return nextQ();
+    q.ask='🧩 补上缺少的字母组合';
+    q.sub=parts.map(p=>p.startsWith('*')?'<b style="color:#6d4aff">___</b>':p).join(' · ');
+    q.ans=parts.filter(p=>p.startsWith('*')).map(p=>p.slice(1)).join('');
+    const pool=shuffle(ALL.filter(x=>x.p.includes('*')))
+      .map(x=>x.p.split('|').filter(p=>p.startsWith('*')).map(p=>p.slice(1)).join(''))
+      .filter(s=>s&&s!==q.ans);
+    q.opts=shuffle([q.ans,...[...new Set(pool)].slice(0,3)]);
+  }
+  qCur=q;drawQ();
+}
+
+function drawQ(){
+  const q=qCur;
+  let h=`<div class="qtop"><span>${QMODES.find(m=>m.id===quizMode).n}</span><span class="combo">🔥 ${combo}</span></div>
+  <div class="qask">${q.ask}</div><div class="qsub">${q.sub||''}</div>`;
+  if(q.play)h+=`<div class="qsub"><button class="btn gd" id="qPlay">🔊 再听一次</button></div>`;
+  if(q.input)h+=`<div class="dictbox"><input class="dictin" id="qIn" placeholder="在这里输入单词" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`;
+  else h+=`<div class="qopts" id="qOpts">${q.opts.map((o,i)=>
+    `<button class="opt" data-i="${i}"><span class="idx">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}</div>`;
+  h+=`<div class="qmark" id="qMark"></div>
+  <div class="qfoot"><button class="btn o" id="qNext" hidden>下一题 →</button></div>`;
+  $('#quizBox').innerHTML=h;
+
+  if(q.play){
+    $('#qPlay').onclick=()=>speak(q.word.w);
+    setTimeout(()=>speak(q.word.w),300);
+  }
+  if(q.input){
+    const inp=$('#qIn');
+    inp.focus();
+    inp.onkeydown=e=>{if(e.key==='Enter')judgeInput(inp.value)};
+  }else{
+    $$('#qOpts .opt').forEach(b=>b.onclick=()=>judgeOpt(+b.dataset.i));
+  }
+  $('#qNext').onclick=nextQ;
+}
+
+function judgeOpt(i){
+  if(qLocked)return;qLocked=true;
+  const q=qCur,ok=q.opts[i]===q.ans;
+  $$('#qOpts .opt').forEach((b,j)=>{
+    if(q.opts[j]===q.ans)b.classList.add('right');
+    else if(j===i)b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+  finishQ(ok,q.word);
+}
+
+function judgeInput(v){
+  if(qLocked)return;qLocked=true;
+  const q=qCur;
+  const norm=s=>s.toLowerCase().replace(/[^a-z]/g,'');
+  const ok=norm(v)===norm(q.ans);
+  $('#qIn').disabled=true;
+  finishQ(ok,q.word);
+}
+
+function finishQ(ok,w){
+  const m=$('#qMark');
+  if(ok){
+    m.className='qmark good';
+    m.textContent='✅ 正确！';
+    recordAnswer(true);
+  }else{
+    m.className='qmark bad';
+    m.textContent='❌ 答案是：'+qCur.ans+' · 规律：'+w.p.replace(/\|/g,' · ');
+    recordAnswer(false);
+  }
+  $('#qNext').hidden=false;
+}
+
+function recordAnswer(ok){
+  if(ok){
+    S.hits++;combo++;
+    const bonus=combo>=5?5:combo>=3?3:2;
+    S.stars+=bonus;
+    if(combo>S.bestCombo)S.bestCombo=combo;
+    toast('⭐ +'+bonus+(combo>=3?'  🔥'+combo+'连击':''));
+  }else{
+    combo=0;
+  }
+  save();renderStats();
+  const c=document.querySelector('.qtop .combo');
+  if(c)c.textContent='🔥 '+combo;
+}
+
+/* ============================================================
+   奖励页
+   ============================================================ */
+const BADGES=[
+ {id:'first',i:'🌱',n:'第一颗星',d:'获得 1 颗星',t:()=>S.stars>=1},
+ {id:'w10',i:'📚',n:'十字入门',d:'掌握 10 个词',t:()=>S.mastered.length>=10},
+ {id:'w60',i:'🎓',n:'六十词达人',d:'掌握 60 个词',t:()=>S.mastered.length>=60},
+ {id:'f5',i:'🏰',n:'五族通关',d:'通关 5 个家族',t:()=>S.famDone.length>=5},
+ {id:'c5',i:'🔥',n:'五连击',d:'连续答对 5 题',t:()=>S.bestCombo>=5},
+ {id:'h50',i:'🎯',n:'五十命中',d:'累计答对 50 题',t:()=>S.hits>=50}
+];
+
+function renderReward(){
+  const can=Math.floor(S.stars/25);
+  let h='';
+  const slots=Math.max(can+1,3);
+  for(let i=0;i<slots;i++){
+    const isOpen=i<S.chests;
+    const ready=i<can&&i>=S.chests;
+    const need=(i+1)*25-S.stars;
+    h+=`<button class="chest ${isOpen?'':(ready?'':'locked')}" data-chest="${i}" ${ready?'':'disabled'}>
+      <span class="ci">${isOpen?'📭':ready?'🎁':'🔒'}</span>
+      <span class="cl">${isOpen?'已开启':ready?'点击开启':'还差 '+need+'⭐'}</span>
+    </button>`;
+  }
+  $('#chestRow').innerHTML=h;
+  $('#chestNote').textContent='已攒 '+S.stars+'⭐ · 可开 '+Math.max(0,can-S.chests)+' 个';
+  $$('#chestRow .chest').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.chest;
+    if(i<can&&i>=S.chests){
+      S.chests=i+1;save();renderStats();
+      toast('🎁 宝箱打开啦！可找老师兑换奖励券');
+      renderReward();
+    }
+  });
+
+  $('#badgeGrid').innerHTML=BADGES.map(b=>{
+    const got=b.t();
+    return `<div class="badge ${got?'got':''}"><div class="bi">${b.i}</div>
+      <div><div class="bn">${b.n}</div><div class="bd">${b.d}</div></div></div>`;
+  }).join('');
+  const gotCount=BADGES.filter(b=>b.t()).length;
+  $('#badgeNote').textContent=gotCount+' / '+BADGES.length;
+
+  if(S.mastered.length>=60||S.famDone.length>=5){
+    $('#certArea').innerHTML=`<div class="cert">
+      <div class="crown">🏆</div>
+      <h3>CERTIFICATE OF ACHIEVEMENT</h3>
+      <div class="ctxt">This is to certify that</div>
+      <div class="cname">My English Star</div>
+      <div class="ctxt">has successfully completed<br>the Phonics Review Lab</div>
+      <div class="cst"><span>⭐ ${S.stars} stars</span><span>📚 ${S.mastered.length} words</span><span>🏰 ${S.famDone.length} families</span></div>
+      <div class="cd">${new Date().toLocaleDateString('en-GB')}</div>
+    </div>`;
+  }else{
+    $('#certArea').innerHTML='<div class="note">掌握 60 个词或通关 5 个家族后，这里会解锁英文证书。</div>';
+  }
+}
+
+/* ============================================================
+   重置
+   ============================================================ */
+$('#btnReset').onclick=()=>{
+  $('#mbox').innerHTML=`<div class="mi">⚠️</div><h4>重置全部进度？</h4>
+    <p>星星、已掌握单词、通关家族、宝箱记录都会清空，这个操作不能撤销。</p>
+    <div class="rowbtns" style="margin-top:16px">
+      <button class="btn o" id="mNo" style="flex:1">取消</button>
+      <button class="btn p" id="mYes" style="flex:1">确定重置</button>
+    </div>`;
+  $('#modal').classList.add('on');
+  $('#mNo').onclick=()=>$('#modal').classList.remove('on');
+  $('#mYes').onclick=()=>{
+    S={...DEF};save();
+    renderStats();renderFamily();renderReward();
+    $('#modal').classList.remove('on');
+    toast('已重置');
+  };
+};
+
+/* ============================================================
+   启动
+   ============================================================ */
+renderStats();
+renderFamily();
+renderReward();
+if(document.readyState!=='loading'){setTimeout(warmUp,300)}else{document.addEventListener('DOMContentLoaded',()=>setTimeout(warmUp,300))}
+</script>
+</body>
+</html>
